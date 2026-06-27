@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BarbershopTagsApp/BarbershopTagsApp.csproj" />
+  <Project Path="MAUIMessenger/MAUIMessenger.csproj" />
+</Solution>

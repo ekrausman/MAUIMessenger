@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:model="clr-namespace:BarbershopTagsApp.Models"
+             x:Class="BarbershopTagsApp.MainPage"
+             Title="Barbershop Tags">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,*" Padding="16" RowSpacing="12">
+        <Label Grid.Row="0"
+               FontSize="24"
+               FontAttributes="Bold"
+               Text="Barbershop Tags Sheet Music" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry x:Name="SearchEntry"
+                   Grid.Column="0"
+                   Placeholder="Search title, alt title, or arranger" />
+            <Button Grid.Column="1" Text="Search" Clicked="OnSearchClicked" />
+        </Grid>
+
+        <ActivityIndicator Grid.Row="2" x:Name="SearchIndicator" IsVisible="False" IsRunning="False" />
+
+        <CollectionView Grid.Row="3"
+                        x:Name="TagsList"
+                        SelectionMode="Single"
+                        SelectionChanged="OnTagSelectionChanged">
+            <CollectionView.EmptyView>
+                <Label Text="No tags found yet. Try a search above."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:BarbershopTagResult">
+                    <Border StrokeThickness="1" Stroke="#D0D0D0" Padding="10" Margin="0,0,0,8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding ArrangerDisplay}" FontSize="14" />
+                            <Label Text="{Binding MetaDisplay}" FontSize="12" TextColor="#666666" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="4" x:Name="SelectedTagLabel" FontAttributes="Bold" Text="Select a tag to view sheet music." />
+
+        <toolkit:Expander Grid.Row="5">
+            <toolkit:Expander.Header>
+                <Label x:Name="NearbyUsersHeader" 
+                       Text="Nearby Users (0)" 
+                       FontAttributes="Bold"
+                       TextColor="#512BD4" />
+            </toolkit:Expander.Header>
+            <CollectionView x:Name="NearbySelectionsList" MaximumHeightRequest="200">
+                <CollectionView.EmptyView>
+                    <Label Text="No nearby users viewing tags yet."
+                           Margin="10"
+                           TextColor="#999999" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:TagSelection">
+                        <Border StrokeThickness="1" Stroke="#E0E0E0" Padding="8" Margin="0,0,0,4">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding UserDisplayName}" FontSize="14" FontAttributes="Bold" TextColor="#512BD4" />
+                                <Label FontSize="11" TextColor="#666666">
+                                    <Label.Text>
+                                        <Binding Path="PreferredPartsDisplay" StringFormat="Parts: {0}" />
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding TagTitle}" FontSize="13" />
+                                <Label FontSize="11" TextColor="#666666">
+                                    <Label.Text>
+                                        <Binding Path="Arranger" StringFormat="Arranger: {0}" />
+                                    </Label.Text>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </toolkit:Expander>
+
+        <Grid Grid.Row="6">
+            <ActivityIndicator x:Name="PdfLoadingIndicator" IsVisible="False" IsRunning="False" />
+            <WebView x:Name="SheetMusicWebView" IsVisible="True" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

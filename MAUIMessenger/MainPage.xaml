@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIMessenger.MainPage"
+             Title="Local Messenger">
+
+    <Grid Padding="16" RowSpacing="10"
+          RowDefinitions="Auto,Auto,Auto,Auto,180,Auto,*,Auto">
+        <Border Grid.Row="0" Padding="10" Stroke="LightGray" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="This device" FontAttributes="Bold" />
+                <Label x:Name="LocalUserLabel" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <Label Text="Transport" VerticalOptions="Center" />
+            <Picker Grid.Column="1"
+                    x:Name="TransportPicker"
+                    ItemDisplayBinding="{Binding DisplayName}"
+                    ItemsSource="{Binding TransportOptions}"
+                    SelectedIndexChanged="OnTransportChanged" />
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <Switch x:Name="BroadcastSwitch"
+                    IsToggled="True"
+                    Toggled="OnBroadcastSwitchToggled"
+                    VerticalOptions="Center" />
+            <Label Grid.Column="1"
+                   Text="Broadcast to all users (turn off to send to selected users)"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <Label Grid.Row="3" Text="Nearby users" FontAttributes="Bold" />
+
+        <CollectionView Grid.Row="4"
+                        x:Name="NearbyUsersCollection"
+                        ItemsSource="{Binding NearbyUsers}"
+                        SelectionMode="Multiple"
+                        SelectionChanged="OnNearbyUsersSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="6" RowDefinitions="Auto,Auto">
+                        <Label Text="{Binding DisplayName}" FontAttributes="Bold" />
+                        <Label Grid.Row="1" Text="{Binding Endpoint}" FontSize="12" TextColor="Gray" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="5" Text="Messages" FontAttributes="Bold" />
+
+        <CollectionView Grid.Row="6" x:Name="MessagesCollection" ItemsSource="{Binding Messages}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,0,0,8" Padding="8" Stroke="LightGray" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label>
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding TimestampUtc, StringFormat='{}{0:T}'}" />
+                                        <Span Text="  " />
+                                        <Span Text="{Binding SenderDisplayName}" FontAttributes="Bold" />
+                                        <Span Text=" → " />
+                                        <Span Text="{Binding RecipientSummary}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Text="{Binding Text}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="7" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry x:Name="MessageEntry"
+                   Placeholder="Type a message"
+                   ReturnType="Send"
+                   Completed="OnSendClicked" />
+            <Button Grid.Column="1"
+                    x:Name="SendButton"
+                    Text="Send"
+                    Clicked="OnSendClicked" />
+        </Grid>
+    </Grid>
+
+</ContentPage>
